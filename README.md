@@ -59,3 +59,5 @@ vercel --prod
 | 80–89 | Good |
 | 70–79 | Needs Improvement |
 | 0–69 | Critical |
+
+Designed & Developed by "Uma Maheswari B"
