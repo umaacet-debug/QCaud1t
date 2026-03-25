@@ -1,16 +1,61 @@
-# React + Vite
+# QC Audit System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Quality Control Audit Management System built with React + Vite. Designed for BPO/contact centre teams to manage, score and track agent quality audits across departments.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dashboard** — Live KPIs: total audits, average score, coverage, zero-score agents. Department performance bars and weekly quality trend chart.
+- **Audits** — View all audits with filters by department, type (Call/Mail) and score band. Click any row to open a full audit detail modal.
+- **New Audit** — Single audit form with step-by-step scoring across 10 quality parameters, or bulk upload (CSV/Excel/PDF) with Manual or AI-assisted scoring.
+- **Agents** — Agent leaderboard with individual score breakdowns and parameter radar.
+- **Parameters** — Visual heatmap of parameter scores across departments, with trend lines and calendar view.
+- **Reports** — Department and agent-level reporting with date range filters.
+- **Templates** — Configure department-specific audit templates with custom parameter weights and min/max limits.
+- **User Management** — Role-based access: Admin, Audit Manager, Auditor, Agent, Manager.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite 8
+- Pure inline styles (no CSS framework)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+# Install dependencies
+npm install
+
+# Run locally
+npm run dev
+
+# Build for production
+npm run build
+```
+
+## Deployment
+
+Deployed via Vercel. To deploy:
+
+```bash
+npm install -g vercel
+vercel --prod
+```
+
+## Roles
+
+| Role | Access |
+|------|--------|
+| Admin | Full access including User Mgmt and Templates |
+| Audit Manager | Audits, New Audit, Reports |
+| Auditor | New Audit, own audits |
+| Agent | View own audit results |
+| Manager | Dashboard, Reports |
+
+## Score Bands
+
+| Score | Band |
+|-------|------|
+| 90–100 | Excellent |
+| 80–89 | Good |
+| 70–79 | Needs Improvement |
+| 0–69 | Critical |
